@@ -27,7 +27,7 @@ toolchain stays isolated from the PWA bundle.
 
 ## Prerequisites
 
-- Node 22.22.2 or newer (the tests need it).
+- Node 22.22.2 or later, 24.15 or later, or 26 (the tests need it).
 - Wrangler (`npx wrangler` will install on first use).
 - A Cloudflare account with R2 enabled.
 - The Rust CLI built once (`cargo build --release` at the repo root) so you
