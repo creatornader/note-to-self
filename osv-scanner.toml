@@ -19,6 +19,16 @@ id = "GHSA-qwgh-2vcv-g2f7"
 ignoreUntil = 2027-01-31
 reason = "block-buffer 0.10.4 (via digest 0.10 in age, hmac, sha2, rust-s3) can corrupt its position only after a panic is caught mid-hash. nts never calls catch_unwind, so a panic ends the process. The fix needs digest 0.11, which these crates have not adopted."
 
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-01-31
+reason = "chrono is unmaintained, with no fixed version. Only nts itself uses it, for message timestamps. No known vulnerability. Drop when our code moves to jiff or time."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0620"
+ignoreUntil = 2027-01-10
+reason = "curve25519-dalek 4.1.3 (via x25519-dalek in age) miscomputes only on its AVX-512 backend, which needs a nightly compiler. nts builds on stable. 4.1.4 fixes it but came out on 2026-12-26: take it with cargo update once it is a week old."
+
 # npm exceptions live next to each lockfile: web/osv-scanner.toml and
 # web/worker/osv-scanner.toml. osv-scanner reads the config from the
 # scanned lockfile's own directory.
